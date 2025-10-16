@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>设备状态预览</title>
+    <link rel="stylesheet" href="./style.css" />
+    <style>
+      body {
+        background: #111827;
+        color: #e2e8f0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 0;
+      }
+
+      .mock-container {
+        width: min(520px, 92vw);
+        background: rgba(30, 41, 59, 0.95);
+        border-radius: 18px;
+        padding: 32px;
+        box-shadow: 0 20px 60px rgba(15, 23, 42, 0.45);
+        display: grid;
+        gap: 24px;
+      }
+
+      .mock-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .mock-badge {
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: linear-gradient(135deg, #22c55e, #16a34a);
+        font-weight: 600;
+        color: #0f172a;
+      }
+
+      .mock-grid {
+        display: grid;
+        gap: 16px;
+      }
+
+      .mock-card {
+        background: rgba(15, 23, 42, 0.85);
+        border-radius: 12px;
+        padding: 16px 20px;
+      }
+
+      .mock-card h3 {
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+        color: #93c5fd;
+      }
+
+      .mock-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 10px;
+      }
+
+      .mock-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.98rem;
+      }
+
+      .mock-list span {
+        font-weight: 600;
+        color: #facc15;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mock-container">
+      <div class="mock-header">
+        <h1>支架调平 · 状态面板</h1>
+        <span class="mock-badge">已连接</span>
+      </div>
+
+      <div class="mock-grid">
+        <div class="mock-card">
+          <h3>实时姿态</h3>
+          <ul class="mock-list">
+            <li>Pitch <span>1.82°</span></li>
+            <li>Roll <span>-2.45°</span></li>
+            <li>误差角 α <span>1.63°</span></li>
+            <li>高度补偿 Δh <span>4.8 mm</span></li>
+            <li>建议调节圈数 <span>逆时针 1.9 圈</span></li>
+          </ul>
+        </div>
+
+        <div class="mock-card">
+          <h3>最新事件</h3>
+          <ul class="mock-list">
+            <li>08:45:12 <span>检测倾角偏差</span></li>
+            <li>08:45:15 <span>计算调节方案</span></li>
+            <li>08:45:22 <span>标记螺丝 #05</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>机器人支架调平</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="top-bar">
+        <div class="status">
+          <span class="badge" id="connection-status">未连接</span>
+        </div>
+        <div class="title">支架调平监控</div>
+        <a class="mock-link" href="./mock.html" target="_blank">查看模拟面板</a>
+      </header>
+      <main class="main">
+        <section class="viewer">
+          <div id="adjustment-hint" class="adjust-hint hidden"></div>
+          <canvas id="three-canvas"></canvas>
+        </section>
+        <section class="info">
+          <div class="stat">
+            <h3>实时数据</h3>
+            <ul>
+              <li>Pitch: <span id="pitch">0</span> °</li>
+              <li>Roll: <span id="roll">0</span> °</li>
+              <li>误差角: <span id="alpha">0</span> °</li>
+              <li>调节高度: <span id="height-delta">0</span> mm</li>
+              <li>调节圈数: <span id="turn-count">0</span></li>
+              <li>状态: <span id="level-state">-</span></li>
+            </ul>
+          </div>
+        </section>
+      </main>
+      <footer class="bottom">
+        <button id="ai-assistant">AI 咨询</button>
+      </footer>
+    </div>
+    <div id="ai-modal" class="modal hidden">
+      <div class="modal-content">
+        <header class="modal-header">
+          <span>AI 咨询助手</span>
+          <button id="ai-close" aria-label="关闭">×</button>
+        </header>
+        <div class="modal-body">
+          <div id="chat-log" class="chat-log"></div>
+          <div class="chat-input">
+            <textarea id="chat-text" placeholder="输入问题，后续将调用 DeepSeek 接口..." rows="3"></textarea>
+            <button id="chat-send">发送</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script>window.__MOCK_PREVIEW__ = true;</script>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="./main.js?v=20251012"></script>
+  </body>
+</html>
+
